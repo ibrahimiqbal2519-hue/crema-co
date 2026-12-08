@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crema &amp; Co. | 15-Bar Stainless Steel Espresso Machine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F2ECE1',
+            espresso: '#23140E',
+            roast: '#3D251B',
+            caramel: '#B87333',
+            steel: '#64748B'
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-caramel/20">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-espresso text-cream text-xs sm:text-sm py-2.5 px-4 text-center">
+    <span class="font-medium">Crema &amp; Co. Model GM5432d GS</span> · <span data-price-text class="text-caramel font-semibold">£169.99</span> Tax Included · Free UK Shipping
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-espresso">
+        Crema &amp; Co.
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-roast">
+        <a href="#product" class="hover:text-caramel transition">Machine</a>
+        <a href="#why-us" class="hover:text-caramel transition">Why Crema &amp; Co.</a>
+        <a href="#compare" class="hover:text-caramel transition">Compare &amp; Save</a>
+        <a href="#faq" class="hover:text-caramel transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openCheckoutDirect()" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full bg-caramel text-white text-sm font-semibold hover:bg-roast transition cursor-pointer">
+          Buy Now · <span data-price-text class="ml-1">£169.99</span>
+        </button>
+        <button onclick="toggleCart(true)" aria-label="Open shopping bag" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-espresso/20 bg-white text-sm font-semibold hover:border-espresso transition cursor-pointer">
+          <span>Bag</span>
+          <span id="cart-count" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-espresso text-cream text-xs font-bold">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hero & 8-Slide Product Gallery -->
+  <main id="top">
+    <section id="product" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Left: 8-Slide Gallery (IMG_1.jpg Main First, IMG_2.jpg to IMG_8.jpg Follow) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="relative bg-white rounded-3xl border border-espresso/10 shadow-sm overflow-hidden">
+            <div id="slide-stage" class="aspect-square w-full bg-sand/60 flex items-center justify-center relative select-none">
+              <img
+                id="main-slide-img"
+                src="IMG_1.jpg"
+                alt="Crema & Co. 15-Bar Brushed Stainless Steel Espresso Machine — Slide 1 of 8"
+                class="w-full h-full object-contain p-3 sm:p-6 transition-opacity duration-200"
+                onerror="handleImageError(this)"
+              />
+
+              <!-- Slide Counter Badge -->
+              <div class="absolute top-4 left-4 bg-espresso/85 text-cream text-xs font-semibold px-3 py-1.5 rounded-full">
+                <span id="slide-index-label">1</span> / 8
+              </div>
+
+              <!-- Prev / Next Buttons -->
+              <button
+                type="button"
+                onclick="prevSlide()"
+                aria-label="Previous image"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-espresso shadow border border-espresso/10 flex items-center justify-center font-bold text-lg cursor-pointer transition"
+              >
+                &lsaquo;
+              </button>
+              <button
+                type="button"
+                onclick="nextSlide()"
+                aria-label="Next image"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-espresso shadow border border-espresso/10 flex items-center justify-center font-bold text-lg cursor-pointer transition"
+              >
+                &rsaquo;
+              </button>
+            </div>
+
+            <!-- Caption & Dot Indicators -->
+            <div class="px-5 py-3.5 bg-cream/70 border-t border-espresso/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <p id="slide-caption" class="text-xs sm:text-sm font-medium text-roast">
+                Brushed stainless steel 15-bar espresso machine (main view)
+              </p>
+              <div id="slide-dots" class="flex items-center gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- 8 Thumbnail Strip (IMG_1.jpg to IMG_8.jpg) -->
+          <div id="slide-thumbnails" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+        </div>
+
+        <!-- Right: Product Offer & Persuasive Pitch -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-widest text-caramel">
+              Brushed Stainless Steel · Model GM5432d GS
+            </p>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold leading-tight text-espresso">
+              Café-Quality Espresso Without Pod Lock-In or £500+ Bloat
+            </h1>
+            <p class="text-sm sm:text-base text-roast/90 leading-relaxed">
+              Built for everyday coffee lovers and home baristas who want real 15-bar extraction, rich crema, and genuine steam-wand milk texturing at a sensible <strong data-price-text>£169.99</strong> price—tax included with free UK shipping.
+            </p>
+          </div>
+
+          <!-- Price Box -->
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm space-y-3">
+            <div class="flex items-baseline justify-between">
+              <div>
+                <span data-price-text class="text-3xl font-bold text-espresso">£169.99</span>
+                <span class="text-xs text-roast/75 ml-2">VAT/tax included · Free UK delivery</span>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sand text-espresso">
+                In Stock
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button
+                type="button"
+                onclick="addToCartAndOpen()"
+                class="flex-1 py-3.5 px-5 rounded-xl bg-espresso text-cream font-semibold text-sm hover:bg-roast transition cursor-pointer"
+              >
+                Add to Bag · <span data-price-text>£169.99</span>
+              </button>
+              <button
+                type="button"
+                onclick="openCheckoutDirect()"
+                class="flex-1 py-3.5 px-5 rounded-xl bg-caramel text-white font-semibold text-sm hover:bg-roast transition cursor-pointer"
+              >
+                Buy Now via Stripe
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Reasons to Buy -->
+          <ul class="space-y-2.5 text-sm text-roast">
+            <li class="flex items-start gap-2.5">
+              <span class="text-caramel font-bold mt-0.5">&#10003;</span>
+              <span><strong>Real 15-bar extraction &amp; steam wand:</strong> Make rich espresso, cappuccinos, and lattes with freshly ground coffee instead of stale single-serve capsules.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-caramel font-bold mt-0.5">&#10003;</span>
+              <span><strong>Beats £500+ prosumer price tags:</strong> Get stainless steel styling, intuitive controls, and daily café performance without paying three times as much upfront.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-caramel font-bold mt-0.5">&#10003;</span>
+              <span><strong>Easy daily upkeep:</strong> Removable water tank and detachable drip tray keep routine rinsing and cleaning simple on busy mornings.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Crema & Co. Is Better Than Other Machines -->
+    <section id="why-us" class="bg-sand/70 border-y border-espresso/10 py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-caramel">Why Buy From Us Instead</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso">
+            What Makes Crema &amp; Co. Different From Every Other Option?
+          </h2>
+          <p class="text-sm sm:text-base text-roast/90">
+            Most home coffee buyers get stuck choosing between overpriced pods that cost a fortune every month or £500–£1,000+ machines that take over your kitchen counter and wallet. Model GM5432d GS hits the sweet spot.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-caramel">01 · Better Than Pod Machines</p>
+            <h3 class="font-display text-2xl font-bold text-espresso">No Expensive Pod Trap</h3>
+            <p class="text-sm text-roast/90 leading-relaxed">
+              Pod systems lock you into costly capsules where every cup carries an ongoing markup and creates daily capsule waste. With Crema &amp; Co., you control your coffee beans, grind freshness, and strength while keeping running costs low.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-caramel">02 · Better Than £500+ Machines</p>
+            <h3 class="font-display text-2xl font-bold text-espresso">Smart Value Without Overkill</h3>
+            <p class="text-sm text-roast/90 leading-relaxed">
+              £500+ prosumer setups often demand bulky counter space, heavy lifting, and steep learning curves just to pull a morning shot. Our 15-bar machine gives you brushed stainless steel style and authentic café drinks at a fraction of the price.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-caramel">03 · Built for Everyday Routines</p>
+            <h3 class="font-display text-2xl font-bold text-espresso">Practical &amp; Easy to Clean</h3>
+            <p class="text-sm text-roast/90 leading-relaxed">
+              A great coffee machine only works if you actually enjoy using it every day. Simple controls, a steam wand for milk drinks, and a removable water tank plus drip tray make cleanup fast and stress-free.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparison & Savings Calculator -->
+    <section id="compare" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-12">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-widest text-caramel">Buyer's Comparison</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso">
+          Crema &amp; Co. vs. Pods vs. £500+ Prosumer Makers
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto bg-white rounded-2xl border border-espresso/10 shadow-sm">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-espresso text-cream">
+              <th class="py-3.5 px-4 font-semibold">Feature</th>
+              <th class="py-3.5 px-4 font-semibold text-caramel">Crema &amp; Co. (<span data-price-text>£169.99</span>)</th>
+              <th class="py-3.5 px-4 font-semibold">Pod Machines</th>
+              <th class="py-3.5 px-4 font-semibold">£500+ Prosumer Machines</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-espresso/10 text-roast">
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-espresso">Upfront Cost</td>
+              <td class="py-3.5 px-4 font-semibold text-espresso"><span data-price-text>£169.99</span> (tax incl., free UK shipping)</td>
+              <td class="py-3.5 px-4">Lower upfront, high ongoing pod spend</td>
+              <td class="py-3.5 px-4">£500–£1,000+ high initial outlay</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-espresso">Drink Versatility</td>
+              <td class="py-3.5 px-4">15-bar espresso + steam wand milk drinks</td>
+              <td class="py-3.5 px-4">Capsule-limited drinks &amp; texture</td>
+              <td class="py-3.5 px-4">High control, steeper learning curve</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-espresso">Counter &amp; Cleaning</td>
+              <td class="py-3.5 px-4">Compact footprint, removable tank &amp; drip tray</td>
+              <td class="py-3.5 px-4">Compact, ongoing pod waste</td>
+              <td class="py-3.5 px-4">Larger footprint &amp; heavier upkeep</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-espresso">Best For</td>
+              <td class="py-3.5 px-4 font-semibold text-caramel">Everyday value, real crema &amp; easy daily use</td>
+              <td class="py-3.5 px-4">Quick one-touch pods regardless of unit cost</td>
+              <td class="py-3.5 px-4">Dedicated enthusiasts with big budgets</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Savings Estimator -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-espresso/10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="space-y-1">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-espresso">
+              Estimate Your Coffee Spend vs. Café or Pod Habits
+            </h3>
+            <p class="text-sm text-roast/85">
+              Adjust your daily cups and typical alternative spend per cup to see how much you could save over 12 months.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-1">
+                <label for="cups-per-day">Cups per day</label>
+                <span id="cups-val" class="text-caramel">2 cups</span>
+              </div>
+              <input id="cups-per-day" type="range" min="1" max="6" value="2" oninput="updateCalculator()" class="w-full accent-caramel cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-1">
+                <label for="cost-per-cup">Alternative cost per cup (café or pods)</label>
+                <span id="cup-cost-val" class="text-caramel">£3.50</span>
+              </div>
+              <input id="cost-per-cup" type="range" min="0.60" max="5.50" step="0.10" value="3.50" oninput="updateCalculator()" class="w-full accent-caramel cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-sand rounded-2xl p-6 space-y-4 border border-espresso/10">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-bold text-roast/75">12-Month Alternative Spend</p>
+            <p id="alt-annual-spend" class="text-2xl font-bold text-espresso">£2,555.00</p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wider font-bold text-roast/75">Est. 12-Month Savings (After <span data-price-text>£169.99</span> Machine + ~£0.35 Grounds/Milk)</p>
+            <p id="net-annual-savings" class="text-3xl font-bold text-caramel">£2,129.51</p>
+          </div>
+          <button
+            type="button"
+            onclick="openCheckoutDirect()"
+            class="w-full py-3 px-4 rounded-xl bg-espresso text-cream text-sm font-semibold hover:bg-roast transition cursor-pointer"
+          >
+            Claim Yours for <span data-price-text>£169.99</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Store Info -->
+    <section id="faq" class="bg-sand/50 border-t border-espresso/10 py-14">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+        <h2 class="font-display text-3xl font-bold text-espresso">Frequently Asked Questions</h2>
+        <div class="space-y-4 text-sm text-roast">
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10">
+            <h3 class="font-bold text-espresso mb-1">What is included in the <span data-price-text>£169.99</span> price?</h3>
+            <p>You get the Crema &amp; Co. 15-Bar Brushed Stainless Steel Espresso Machine (Model GM5432d GS), tax included, with free UK shipping.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10">
+            <h3 class="font-bold text-espresso mb-1">Why choose this over a pod machine or a £500+ machine?</h3>
+            <p>Pod machines add recurring per-capsule costs and waste, while £500+ prosumer units demand a much bigger upfront budget and counter footprint. This model delivers 15-bar extraction, steam-wand milk frothing, and easy removable parts at <span data-price-text>£169.99</span>.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10">
+            <h3 class="font-bold text-espresso mb-1">How do I contact support or check order &amp; return terms?</h3>
+            <p>Reach out to <a data-support-email href="mailto:support@cremaandco.uk" class="font-bold underline text-espresso hover:text-caramel">support@cremaandco.uk</a> with your order details for assistance with shipping, returns, or setup questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-espresso text-cream/80 py-8 px-4 text-center text-xs sm:text-sm space-y-1">
+    <p class="font-display text-xl text-cream font-bold">Crema &amp; Co.</p>
+    <p>Model GM5432d GS · <span data-price-text>£169.99</span> (Tax Included · Free UK Shipping) · Support: <a data-support-email href="mailto:support@cremaandco.uk" class="underline hover:text-caramel">support@cremaandco.uk</a></p>
+  </footer>
+
+  <!-- Slide-Out Shopping Bag Drawer -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-200 flex flex-col justify-between">
+    <div class="p-5 border-b border-espresso/10 flex items-center justify-between">
+      <h2 class="font-display text-2xl font-bold text-espresso">Your Shopping Bag</h2>
+      <button onclick="toggleCart(false)" class="text-sm font-semibold px-3 py-1 rounded-lg border border-espresso/15 hover:bg-sand cursor-pointer">
+        Close
+      </button>
+    </div>
+
+    <div class="p-5 flex-1 overflow-y-auto space-y-4">
+      <div class="flex items-center gap-4 bg-cream p-4 rounded-2xl border border-espresso/10">
+        <img id="drawer-thumb" src="IMG_1.jpg" alt="Crema & Co. Espresso Machine" class="w-16 h-16 object-contain bg-white rounded-lg p-1 border border-espresso/10" onerror="handleImageError(this)" />
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-sm text-espresso truncate">15-Bar Stainless Steel Espresso Machine</p>
+          <p class="text-xs text-roast/75">Model GM5432d GS · Free UK Shipping</p>
+          <p data-price-text class="text-sm font-bold text-espresso mt-1">£169.99</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="changeQty(-1)" class="w-7 h-7 rounded-md border border-espresso/20 font-bold text-sm cursor-pointer">−</button>
+          <span id="drawer-qty" class="text-sm font-bold w-4 text-center">1</span>
+          <button onclick="changeQty(1)" class="w-7 h-7 rounded-md border border-espresso/20 font-bold text-sm cursor-pointer">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-espresso/10 bg-cream/60 space-y-4">
+      <div class="flex justify-between text-base font-bold text-espresso">
+        <span>Total (Tax Included)</span>
+        <span id="drawer-total">£169.99</span>
+      </div>
+      <button
+        type="button"
+        onclick="openCheckoutDirect()"
+        class="w-full py-3.5 rounded-xl bg-caramel text-white font-semibold text-sm hover:bg-roast transition cursor-pointer"
+      >
+        Proceed to Stripe Checkout
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // ============================================================
+    // EASY STORE SETTINGS — Edit any of these 4 lines anytime:
+    // ============================================================
+    const STORE_CONFIG = {
+      price: 169.99,                          // Change price in one place
+      supportEmail: "support@cremaandco.uk",  // Replace with your real email
+      stripeCheckoutUrl: "",                  // Paste your Stripe link once ready
+      imageExtension: ".jpg"                  // Matches IMG_1.jpg – IMG_8.jpg
+    };
+
+    const SLIDE_DATA = [
+      { base: "IMG_1", caption: "Brushed stainless steel 15-bar espresso machine (main view)" },
+      { base: "IMG_2", caption: "Simple one-click operation panel for single & double cups" },
+      { base: "IMG_3", caption: "Enjoying fresh espresso drinks at home" },
+      { base: "IMG_4", caption: "Precision heating and extraction engineering inside" },
+      { base: "IMG_5", caption: "High-pressure extraction for rich crema" },
+      { base: "IMG_6", caption: "Steam wand for velvety lattes and cappuccinos" },
+      { base: "IMG_7", caption: "Easy cleaning with removable water tank and drip tray" },
+      { base: "IMG_8", caption: "Compact, portable footprint that fits your counter" }
+    ];
+
+    const SLIDES = SLIDE_DATA.map((item) => ({
+      src: item.base + STORE_CONFIG.imageExtension,
+      caption: item.caption
+    }));
+
+    let currentSlide = 0;
+    let qty = 1;
+
+    function applyStoreConfig() {
+      const formattedPrice = "£" + Number(STORE_CONFIG.price).toFixed(2);
+      document.title = `Crema & Co. | 15-Bar Stainless Steel Espresso Machine (${formattedPrice})`;
+
+      document.querySelectorAll("[data-price-text]").forEach((el) => {
+        el.textContent = formattedPrice;
+      });
+
+      document.querySelectorAll("[data-support-email]").forEach((el) => {
+        el.textContent = STORE_CONFIG.supportEmail;
+        el.href = "mailto:" + STORE_CONFIG.supportEmail;
+      });
+
+      const drawerThumb = document.getElementById("drawer-thumb");
+      if (drawerThumb && SLIDES[0]) {
+        drawerThumb.src = SLIDES[0].src;
+      }
+    }
+
+    function handleImageError(imgEl) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.src =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+            <rect width="600" height="600" fill="#F2ECE1"/>
+            <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#23140E" font-family="sans-serif" font-size="22" font-weight="bold">Crema &amp; Co. Gallery</text>
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#3D251B" font-family="sans-serif" font-size="16">Check IMG_1.jpg – IMG_8.jpg in GitHub</text>
+          </svg>`
+        );
+    }
+
+    function renderGallery() {
+      const mainImg = document.getElementById("main-slide-img");
+      const labelEl = document.getElementById("slide-index-label");
+      const captionEl = document.getElementById("slide-caption");
+      const dotsEl = document.getElementById("slide-dots");
+      const thumbsEl = document.getElementById("slide-thumbnails");
+
+      const item = SLIDES[currentSlide];
+      delete mainImg.dataset.fallbackApplied;
+      mainImg.src = item.src;
+      mainImg.alt = item.caption;
+      labelEl.textContent = String(currentSlide + 1);
+      captionEl.textContent = item.caption;
+
+      dotsEl.innerHTML = SLIDES.map((_, idx) => {
+        const active = idx === currentSlide ? "bg-caramel w-5" : "bg-espresso/25 w-2";
+        return `<button type="button" onclick="goToSlide(${idx})" aria-label="Go to slide ${idx + 1}" class="h-2 rounded-full transition-all cursor-pointer ${active}"></button>`;
+      }).join("");
+
+      thumbsEl.innerHTML = SLIDES.map((s, idx) => {
+        const ring = idx === currentSlide ? "ring-2 ring-caramel border-caramel" : "border-espresso/15 opacity-75 hover:opacity-100";
+        return `
+          <button type="button" onclick="goToSlide(${idx})" class="aspect-square rounded-xl overflow-hidden border bg-white p-1 transition cursor-pointer ${ring}">
+            <img src="${s.src}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-contain" onerror="handleImageError(this)" />
+          </button>
+        `;
+      }).join("");
+    }
+
+    function goToSlide(index) {
+      currentSlide = (index + SLIDES.length) % SLIDES.length;
+      renderGallery();
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    (function enableSwipe() {
+      const stage = document.getElementById("slide-stage");
+      let startX = 0;
+      stage.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+    })();
+
+    function toggleCart(open) {
+      const backdrop = document.getElementById("cart-backdrop");
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function updateBagUI() {
+      document.getElementById("cart-count").textContent = String(qty);
+      document.getElementById("drawer-qty").textContent = String(qty);
+      document.getElementById("drawer-total").textContent = "£" + (qty * STORE_CONFIG.price).toFixed(2);
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      updateBagUI();
+    }
+
+    function addToCartAndOpen() {
+      updateBagUI();
+      toggleCart(true);
+    }
+
+    function openCheckoutDirect() {
+      if (STORE_CONFIG.stripeCheckoutUrl && STORE_CONFIG.stripeCheckoutUrl.startsWith("http")) {
+        window.open(STORE_CONFIG.stripeCheckoutUrl, "_blank", "noopener,noreferrer");
+      } else {
+        alert(
+          "Your storefront is ready for Stripe verification! Once Stripe gives you your Payment Link, paste it into stripeCheckoutUrl inside STORE_CONFIG at the bottom of index.html."
+        );
+      }
+    }
+
+    function updateCalculator() {
+      const cups = Number(document.getElementById("cups-per-day").value);
+      const cupCost = Number(document.getElementById("cost-per-cup").value);
+      const days = 365;
+      const homePerCup = 0.35;
+
+      const altSpend = cups * cupCost * days;
+      const homeSpend = Number(STORE_CONFIG.price) + cups * homePerCup * days;
+      const savings = Math.max(0, altSpend - homeSpend);
+
+      document.getElementById("cups-val").textContent = cups + (cups === 1 ? " cup" : " cups");
+      document.getElementById("cup-cost-val").textContent = "£" + cupCost.toFixed(2);
+      document.getElementById("alt-annual-spend").textContent = "£" + altSpend.toFixed(2);
+      document.getElementById("net-annual-savings").textContent = "£" + savings.toFixed(2);
+    }
+
+    applyStoreConfig();
+    renderGallery();
+    updateBagUI();
+    updateCalculator();
+  </script>
+</body>
+</html>
