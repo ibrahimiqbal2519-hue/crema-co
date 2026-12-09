@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <!-- Google tag (gtag.js) + Conditional Stripe Purchase Conversion -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18621283731"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18621283731');
+
+  if (window.location.search.includes('paid=1')) {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18621283731/71Y1CMrwhMgdEJP7qK9F',
+      'value': 169.99,
+      'currency': 'GBP',
+      'transaction_id': new URLSearchParams(window.location.search).get('session_id') || ''
+    });
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crema &amp; Co. | 15-Bar Stainless Steel Espresso Machine</title>
